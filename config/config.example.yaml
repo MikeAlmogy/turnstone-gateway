@@ -1,0 +1,129 @@
+# Turnstone Gateway configuration. Copy to config.yaml and adjust.
+# No secrets in this file: tokens come from environment variables (see .env.example).
+
+turnstone:
+  url: http://console:8090        # inside the Turnstone Docker network; from outside: https://192.0.2.10:8443
+  token_env: TS_TOKEN             # name of the environment variable that holds the API token
+  token_file: /run/secrets/ts_token   # used when the variable is empty; survives a Dockge deploy
+  verify_tls: true                # true, false, or a path to a CA certificate
+  poll_seconds: 10                # safety-net poll for sessions waiting for approval
+  debounce_seconds: 2             # an approval must still be pending after this long before a message is sent
+
+health:
+  host: 0.0.0.0
+  port: 8787                      # GET /health: read-only, no secrets
+
+state:
+  path: /data/gateway.sqlite
+
+log:
+  level: INFO
+
+# PhraserAI: condense long messages before they are sent. OFF unless PHRASER_URL in .env holds an
+# address (empty or missing = nothing changes). The service is asked with
+#     POST <PHRASER_URL>   {"text": "...", "max_lines": 4}   ->   {"summary": "..."}
+# If it is down, slow or answers badly, the message is sent as it was: a summary is never required.
+# A summarised message ends with `marker`, so nobody mistakes it for the full text.
+phraser:
+  url_env: PHRASER_URL            # name of the environment variable that holds the address
+  token_env: PHRASER_TOKEN        # optional: sent as a Bearer token when that variable is set
+  timeout_seconds: 10
+  min_chars: 400                  # shorter messages are left alone
+  max_input_chars: 8000           # longer text is cut, start and end kept, before it is sent
+  max_lines: 4
+  marker: "(summary)"             # "" = no closing line
+  # Which notification types are condensed. A type that is not listed is NOT. If this whole
+  # `types:` block is left out, only job_finished is condensed. Do not turn on approval_required:
+  # an approval card must show the real request (the gateway warns at startup if you do).
+  types:
+    job_finished: true
+    job_failed: false
+    session_stuck: false
+    approval_required: false
+
+# Every entry below has its own `enabled` switch plus its own settings.
+# Adding a channel, a notification type or a check = one module + one entry here.
+#
+# WORDS:
+#   CHANNEL = the platform, Discord or Telegram.   BOT = one connection to one place on it.
+#   ROOM    = a text room inside a Discord server (Discord's own docs call it a "channel").
+# A channel may run SEVERAL bots, each with its own token, its own admins and its own users, so
+# two people can have their own bot on the same platform without seeing each other's approvals:
+#
+#   telegram:
+#     enabled: true
+#     identity_source: both           # channel-level settings are shared by every bot
+#     bots:
+#       - bot_id: default             # the name of this bot; must be unique in the channel
+#         token_file: /run/secrets/telegram_token
+#         bot_admin_id: ["100000001"]        # may approve, and may add more admins from chat
+#       - bot_id: adam
+#         token_file: /run/secrets/telegram_adam
+#         bot_admin_id: ["111222333"]
+#
+# Leave `bots:` out and the channel's own settings become one bot called `default`, which is what
+# the blocks below do. With `bots:` present, a per-bot key (token_file, room_id, bot_admin_id,
+# allowed_user_ids, approval_delivery) may NOT sit at channel level: it would be inherited by every
+# bot in silence, giving two bots one token. The gateway refuses it and says which key to move.
+
+channels:
+  console: { enabled: true }      # writes events to the log; for testing
+  discord:
+    enabled: false
+    token_file: /run/secrets/discord_token
+    token_env: DISCORD_TOKEN          # a bot of its own; do not share it with another program
+    room_id: ""                       # numeric id of the Discord room to post in
+                                      # (the old name `channel_id` is still read, with a warning)
+    bot_admin_id: []                  # REQUIRED: who may approve here, and add or remove people
+                                      # from chat. A bot with no admin does NOT start.
+    allowed_user_ids: []              # may talk to the bot and gets notifications, cannot approve
+    approval_delivery: group          # group = in the room, where everybody there sees the card
+                                      # direct = privately to this bot's admins only
+                                      # If no admin can be reached privately it goes to the room
+                                      # anyway: an approval is never dropped. Change it from chat
+                                      # with /approvals, which wins over this line.
+    mention_on: [approval_required, job_failed, turnstone_down, model_down]   # ping these users
+  telegram:
+    enabled: false
+    token_file: /run/secrets/telegram_token
+    allowed_user_ids_file: /run/secrets/telegram_auth_user_id
+    token_env: TELEGRAM_TOKEN
+    allowed_user_ids_env: TELEGRAM_AUTH_USER_ID   # ONLY these user ids may talk to the bot (comma separated)
+    allowed_user_ids: []                          # optional extra ids; normally leave empty and use the variable
+    bot_admin_id: []                              # REQUIRED: who may approve here. No admin, no bot.
+    approval_delivery: group                      # group = everyone on the list above; direct = admins only
+                                                  # Telegram has no group chat yet, so "group" here means
+                                                  # the whole allowlist, each in their own private chat.
+
+notifications:                    # notification types
+  approval_required:        { enabled: true,  max_chars: 300 }
+  approval_handled:         { enabled: true }
+  approval_reminder:        { enabled: true,  after_minutes: 15 }
+  job_finished:             { enabled: true,  max_chars: 1200 }   # the text IS the answer here; Discord allows 4000
+  job_failed:               { enabled: true,  max_chars: 400 }
+  session_stuck:            { enabled: true,  after_minutes: 30 }
+  turnstone_down:           { enabled: true }
+  model_down:               { enabled: true }
+  always_rule_created:      { enabled: true }
+  unauthorized_user:        { enabled: true }
+  gateway_started:          { enabled: true }
+  mute_ended:               { enabled: true }     # what you missed while muted; cannot be muted itself
+  gateway_problem:          { enabled: true }     # something wrong inside the gateway itself
+  stream_lost:              { enabled: true,  grace_seconds: 30 }
+  model_slow:               { enabled: false }
+  resource_warning:         { enabled: false }
+  daily_summary:            { enabled: false }
+
+checks:                           # watchdog checks
+  turnstone_console:        { enabled: true,  interval_seconds: 30, failures: 3, repeat_minutes: 30 }
+  token_valid:              { enabled: true,  interval_seconds: 300, failures: 1, repeat_minutes: 30 }
+  event_stream:             { enabled: true,  silence_seconds: 15, interval_seconds: 30, failures: 2, repeat_minutes: 30 }
+  cluster_nodes:            { enabled: true,  interval_seconds: 30, failures: 3, repeat_minutes: 30 }
+  model_backend:            { enabled: true,  interval_seconds: 30, failures: 3, repeat_minutes: 30 }
+  model_generates:          { enabled: false }
+  judge_model:              { enabled: false }
+  sessions_stuck:           { enabled: true,  interval_seconds: 60, after_minutes: 30, failures: 1, repeat_minutes: 60 }
+  channel_connected:        { enabled: true,  interval_seconds: 30, failures: 3 }
+  own_state:                { enabled: true,  interval_seconds: 60, failures: 1, repeat_minutes: 30 }
+  host_resources:           { enabled: false }
+  mcp_servers:              { enabled: false }

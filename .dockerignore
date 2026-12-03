@@ -1,0 +1,13 @@
+.git
+.secrets
+.env
+data
+docs
+tests
+scripts
+config
+**/__pycache__
+**/*.egg-info
+build
+dist
+*.md

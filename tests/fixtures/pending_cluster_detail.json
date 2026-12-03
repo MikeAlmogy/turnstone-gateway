@@ -1,0 +1,223 @@
+{
+ "live": {
+  "activity": "",
+  "activity_state": "approval",
+  "context_ratio": 0.0,
+  "model": "Qwen3.8FlashQ4",
+  "model_alias": "Qwen3.8Local",
+  "name": "ws-95c7",
+  "pending_approval": true,
+  "pending_approval_details": [
+   {
+    "call_id": "TewKWSU9EVdE6LoTiwJrHg0XmVr8EDpv",
+    "cycle_id": "feb04c22ec74f54c88fc82408816b27b",
+    "items": [
+     {
+      "approval_label": "send_to_workstream",
+      "call_id": "TewKWSU9EVdE6LoTiwJrHg0XmVr8EDpv",
+      "error": null,
+      "func_name": "send_to_workstream",
+      "header": "\u2699 send_to_workstream eedfc9040b86e6363a2b0900d2260bb7: Example instruction text for this test fixture.",
+      "heuristic_verdict": {
+       "call_id": "TewKWSU9EVdE6LoTiwJrHg0XmVr8EDpv",
+       "confidence": 0.5,
+       "evidence": [],
+       "func_args": "{\"ws_id\": \"eedfc9040b86e6363a2b0900d2260bb7\", \"message\": \"Example text for this test fixture.\"}",
+       "func_name": "send_to_workstream",
+       "intent_summary": "Example text for this test fixture.",
+       "judge_model": "",
+       "latency_ms": 0,
+       "reasoning": "REASONING_MARKER_7f3a",
+       "recommendation": "review",
+       "risk_level": "medium",
+       "tier": "heuristic",
+       "verdict_id": "08f7f3421504f5a5e244ab018f358187"
+      },
+      "judge_verdict": {
+       "call_id": "TewKWSU9EVdE6LoTiwJrHg0XmVr8EDpv",
+       "confidence": 0.5,
+       "evidence": [],
+       "execution_principal_id": "2eb53c5ffa2986b62daae8e5a2b08113",
+       "func_args": "{\"ws_id\": \"eedfc9040b86e6363a2b0900d2260bb7\", \"message\": \"Example text for this test fixture.\"}",
+       "func_name": "send_to_workstream",
+       "intent_summary": "Example text for this test fixture.",
+       "judge_model": "Qwen3.8FlashQ4",
+       "latency_ms": 0,
+       "reasoning": "REASONING_MARKER_7f3a",
+       "recommendation": "review",
+       "risk_level": "medium",
+       "tier": "llm_fallback",
+       "verdict_id": "08f7f3421504f5a5e244ab018f358187"
+      },
+      "needs_approval": true,
+      "preview": "Example text for this test fixture."
+     }
+    ],
+    "judge_pending": true
+   }
+  ],
+  "persistence_state": "pending",
+  "recent_auto_approvals": [
+   {
+    "approval_label": "tasks",
+    "auto_approve_reason": "always",
+    "call_id": "j4j5QYm1u98sNf7hSbnow6pkYSSosJKg",
+    "func_name": "tasks",
+    "ts": 1794690485.7836773
+   },
+   {
+    "approval_label": "spawn_workstream",
+    "auto_approve_reason": "always",
+    "call_id": "7Ti30EwdErCI5KOWMiK1Jq8djQURgEFo",
+    "func_name": "spawn_workstream",
+    "ts": 1794735986.989059
+   },
+   {
+    "approval_label": "close_workstream",
+    "auto_approve_reason": "always",
+    "call_id": "27TfgjFZNV8axc1Fz46RBpY9wRPp1FTM",
+    "func_name": "close_workstream",
+    "ts": 1794735986.989059
+   },
+   {
+    "approval_label": "spawn_workstream",
+    "auto_approve_reason": "always",
+    "call_id": "q8OtX9qC4seW64eaIraYpBDglzkUuTk4",
+    "func_name": "spawn_workstream",
+    "ts": 1794737142.4094844
+   },
+   {
+    "approval_label": "spawn_workstream",
+    "auto_approve_reason": "always",
+    "call_id": "CFXZQdis2X6zqh6VyG25MlzIkya65K2y",
+    "func_name": "spawn_workstream",
+    "ts": 1794737142.4094844
+   },
+   {
+    "approval_label": "close_workstream",
+    "auto_approve_reason": "always",
+    "call_id": "sKOvErQjPoCWEdzSpuMTjcQAvY5LFTUX",
+    "func_name": "close_workstream",
+    "ts": 1794737142.4094844
+   },
+   {
+    "approval_label": "close_workstream",
+    "auto_approve_reason": "always",
+    "call_id": "lhH4ZOJDkkv6L0wdnMAqr9dWzRjXUfRd",
+    "func_name": "close_workstream",
+    "ts": 1794737574.9101784
+   },
+   {
+    "approval_label": "tasks",
+    "auto_approve_reason": "always",
+    "call_id": "aFyvMkTSgiUy8fCurrVNyjLV7itweQfj",
+    "func_name": "tasks",
+    "ts": 1794737574.9101784
+   },
+   {
+    "approval_label": "tasks",
+    "auto_approve_reason": "always",
+    "call_id": "3DxKJzGuFTivn20pvE9ETgWESLBFMwng",
+    "func_name": "tasks",
+    "ts": 1794737977.8752327
+   },
+   {
+    "approval_label": "tasks",
+    "auto_approve_reason": "always",
+    "call_id": "h1QuBzuupzXgbN1tPntrnfVaM5jBAQsy",
+    "func_name": "tasks",
+    "ts": 1794737977.8752327
+   }
+  ],
+  "state": "attention",
+  "title": "",
+  "tokens": 0,
+  "tool_calls": 0
+ },
+ "messages": [
+  {
+   "_event_id": 85169,
+   "content": "{\"ws_id\": \"eedfc9040b86e6363a2b0900d2260bb7\", \"node_id\": \"node-3\", \"user_id\": \"2eb53c5ffa2986b62daae8e5a2b08113\", \"alias\": null, \"title\": \"Example child task\", \"name\": \"child-07\", \"state\": \"thinking\", \"skill_id\": \"\", \"skill_version\": 0, \"kind\": \"interactive\", \"parent_ws_id\": \"95c7cdfd7a20c7d17c8706d243006d01\", \"created\": \"2026-11-15T09:46:27\", \"updated\": \"2026-11-15T12:40:28\", \"project_id\": null, \"persona\": \"engineer\", \"required_node_id\": \"node-3\", \"messages\": [{\"role\": \"assistant\", \"content\": \"\", \"tool_calls\": [{\"id\": \"YYreXR7bEyairwLo87EoYvjXcqX0TVcD\", \"type\": \"function\", \"function\": {\"name\": \"bash\", \"arguments\": \"{\\\"command\\\": \\\"Example text for this test fixture.\\\"}\"}}], \"_producer\": \"openai-compatible\", \"_event_id\": 20360}, {\"role\": \"tool\", \"content\": \"(no output)\", \"tool_call_id\": \"YYreXR7bEyairwLo87EoYvjXcqX0TVcD\", \"_event_id\": 20368}], \"_tier\": \"full\"}",
+   "role": "tool",
+   "tool_call_id": "7CnOCnyQttrH0hmPW1BEtJpyJJD9baLf"
+  },
+  {
+   "_event_id": 85303,
+   "_producer": "openai-compatible",
+   "content": "Example text for this test fixture.",
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"ws_ids\": [\"eedfc9040b86e6363a2b0900d2260bb7\", \"6004b42ac3b139bedc59407ae4f8efd2\", \"345e73f009cee8e56f973a026bd058ff\"], \"mode\": \"any\", \"timeout\": 900}",
+      "name": "wait_for_workstream"
+     },
+     "id": "MAAGYNXqrwIUxLEinM9jmQU2r98sgZkq",
+     "type": "function"
+    }
+   ]
+  },
+  {
+   "_event_id": 85502,
+   "content": "{\"results\":{\"eedfc9040b86e6363a2b0900d2260bb7\":{\"state\":\"running\",\"tokens\":1735092,\"updated\":\"2026-11-15T13:07:36\",\"name\":\"child-07\",\"message\":null,\"truncated\":false},\"6004b42ac3b139bedc59407ae4f8efd2\":{\"state\":\"thinking\",\"tokens\":1712425,\"updated\":\"2026-11-15T13:05:47\",\"name\":\"child-06\",\"message\":null,\"truncated\":false},\"345e73f009cee8e56f973a026bd058ff\":{\"state\":\"running\",\"tokens\":1578644,\"updated\":\"2026-11-15T13:07:42\",\"name\":\"child-11\",\"message\":null,\"truncated\":false}},\"complete\":false,\"elapsed\":600.009,\"mode\":\"any\"}",
+   "role": "tool",
+   "tool_call_id": "MAAGYNXqrwIUxLEinM9jmQU2r98sgZkq"
+  },
+  {
+   "_event_id": 85599,
+   "_producer": "openai-compatible",
+   "content": "",
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"ws_ids\": [\"eedfc9040b86e6363a2b0900d2260bb7\", \"6004b42ac3b139bedc59407ae4f8efd2\", \"345e73f009cee8e56f973a026bd058ff\"], \"mode\": \"any\", \"timeout\": 900}",
+      "name": "wait_for_workstream"
+     },
+     "id": "8OmjM1O2qXmaz9ktKsbcFdSEUwgUShLq",
+     "type": "function"
+    }
+   ]
+  },
+  {
+   "_event_id": 85794,
+   "content": "{\"results\":{\"eedfc9040b86e6363a2b0900d2260bb7\":{\"state\":\"thinking\",\"tokens\":1980335,\"updated\":\"2026-11-15T13:32:38\",\"name\":\"child-07\",\"message\":null,\"truncated\":false},\"6004b42ac3b139bedc59407ae4f8efd2\":{\"state\":\"thinking\",\"tokens\":1927177,\"updated\":\"2026-11-15T13:31:47\",\"name\":\"child-06\",\"message\":null,\"truncated\":false},\"345e73f009cee8e56f973a026bd058ff\":{\"state\":\"thinking\",\"tokens\":1773647,\"updated\":\"2026-11-15T13:32:29\",\"name\":\"child-11\",\"message\":null,\"truncated\":false}},\"complete\":false,\"elapsed\":600.008,\"mode\":\"any\"}",
+   "role": "tool",
+   "tool_call_id": "8OmjM1O2qXmaz9ktKsbcFdSEUwgUShLq"
+  },
+  {
+   "_event_id": 85940,
+   "_producer": "openai-compatible",
+   "content": "Example text for this test fixture.",
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"message\": \"Example text for this test fixture.\", \"ws_id\": \"eedfc9040b86e6363a2b0900d2260bb7\"}",
+      "name": "send_to_workstream"
+     },
+     "id": "TewKWSU9EVdE6LoTiwJrHg0XmVr8EDpv",
+     "type": "function"
+    }
+   ]
+  }
+ ],
+ "persisted": {
+  "alias": null,
+  "created": "2026-11-12T12:48:57",
+  "kind": "coordinator",
+  "name": "ws-95c7",
+  "node_id": "console",
+  "parent_ws_id": null,
+  "persona": "orchestrator",
+  "project_id": null,
+  "required_node_id": null,
+  "skill_id": "",
+  "skill_version": 0,
+  "state": "attention",
+  "title": "Docs Index Setup",
+  "updated": "2026-11-15T13:42:39",
+  "user_id": "2eb53c5ffa2986b62daae8e5a2b08113",
+  "ws_id": "95c7cdfd7a20c7d17c8706d243006d01"
+ }
+}
