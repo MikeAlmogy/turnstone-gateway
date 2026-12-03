@@ -18,7 +18,7 @@ It is an independent companion service: it talks to the Turnstone API like any o
 - Optional per-person Turnstone tokens, so each decision is recorded under the person who made it.
 - The gateway never approves or denies anything by itself. There is no timeout that decides for you.
 - Audit log of decisions and commands.
-- Optional short summaries of long messages through PhraserAI.
+- Optional short summaries of long messages through [PhraserAI](https://github.com/MikeAlmogy/phraserai).
 
 ## Tested setup
 
